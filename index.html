@@ -399,7 +399,7 @@ body.pinned .ftab{display:none}
 .fy-sel{font-family:var(--font);font-size:12.5px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line-2);border-radius:8px;padding:7px 30px 7px 12px;cursor:pointer;box-shadow:var(--shadow-sm);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230078d4' stroke-width='3'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
 .fy-sel:focus{outline:2px solid var(--brand);outline-offset:0}
 .fy-sel:hover{border-color:var(--brand)}
-.plan-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.plan-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .plan-field label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-3);font-weight:600;margin-bottom:6px}
 .plan-field .plan-hint{font-size:11px;color:var(--ink-3);margin-top:5px;line-height:1.4}
 @media(max-width:900px){.plan-grid{grid-template-columns:1fr 1fr}}
@@ -724,6 +724,45 @@ html[data-theme="dark"] .nav{background:linear-gradient(180deg,#0a1a30 0%,color-
 .topbar .flow .flow-sel{display:none;font-family:var(--font);font-size:12.5px;font-weight:600;color:var(--ink);background:transparent;border:0;border-bottom:1px dashed var(--line-2);padding:1px 2px;max-width:200px;cursor:pointer}
 .topbar .flow.lib b{display:none} .topbar .flow.lib .flow-sel{display:inline-block}
 html[data-theme="dark"] .topbar .flow .flow-sel option{background:#1b2433}
+
+/* ---- planning: % inputs, multi-season rows, full-year grid ---- */
+.pct-in{display:inline-flex;align-items:center;gap:3px}
+.pct-in .rin{margin:0;width:78px;height:34px;padding:6px 8px;text-align:right}
+.pct-in i{font-style:normal;font-size:12px;color:var(--ink-3);font-weight:600}
+.pm-apply{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.pm-apply .pct-in .rin{width:96px}
+#pmTbl{min-width:1560px}
+#pmTbl .fy-sel,#pmTbl .rin{height:34px;font-size:12.5px;width:100%;margin:0}
+#pmTbl .pct-in .rin{width:64px}
+#pmTbl select[data-f=method]{min-width:235px}
+#pmTbl select[data-f=mode]{min-width:122px}
+#pmTbl select[data-f=ref]{min-width:92px}
+#pmTbl input[data-f=target]{min-width:130px}
+#pmTbl input[data-f=tname]{min-width:84px}
+#pmTbl td{white-space:nowrap}
+#planFyTbl{min-width:1400px}
+#planFyTbl td.rowlab{white-space:nowrap}
+#pmTbl .pm-num{text-align:right}
+#pmTbl td.pm-x{white-space:nowrap}
+#pmTbl .pm-hint{display:block;font-size:10.5px;color:var(--ink-3);font-weight:500;margin-top:3px;text-align:left;white-space:nowrap}
+#pmTbl .pm-err{color:var(--neg)}
+#planFyTbl td.ph-cell{background:color-mix(in srgb,var(--brand) 12%,transparent)!important;font-weight:700;color:var(--brand-ink)}
+#planFyTbl td.mix-cell{background:color-mix(in srgb,var(--brand) 6%,transparent)!important;font-weight:600}
+#planFyTbl tr.fy-sum td{background:var(--sub1,var(--surface-2))!important;font-weight:700}
+#planFyTbl tr.fy-sum.ph td{color:var(--brand-ink)}
+#planFyTbl tr.fy-bud td{font-style:italic;color:var(--ink-2)}
+.fyc{padding:14px 18px 0}
+.fyc-cols{display:flex;align-items:flex-end;gap:8px;height:190px;border-bottom:1px solid var(--line-2);padding-top:18px}
+.fyc-col{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;position:relative;min-width:0}
+.fyc-stack{width:62%;max-width:46px;display:flex;flex-direction:column-reverse;position:relative;height:100%;justify-content:flex-start}
+.fyc-stack .ex{background:var(--prev,#8798ab);border-radius:0 0 3px 3px}
+.fyc-stack .ph{background:var(--brand);border-radius:3px 3px 0 0}
+.fyc-stack .only{border-radius:3px}
+.fyc-bud{position:absolute;left:-14%;right:-14%;height:0;border-top:2px dashed var(--ink);opacity:.7}
+.fyc-v{position:absolute;font-size:10px;font-weight:700;color:var(--ink-2);white-space:nowrap;transform:translateY(-15px)}
+.fyc-x{display:flex;gap:8px;margin-top:5px}.fyc-x span{flex:1;text-align:center;font-size:10.5px;font-weight:600;color:var(--ink-3)}
+.fyc-leg{display:flex;gap:16px;font-size:11px;color:var(--ink-3);margin-top:8px}.fyc-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media(max-width:1100px){.plan-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -1038,8 +1077,17 @@ html[data-theme="dark"] .topbar .flow .flow-sel option{background:#1b2433}
           <div class="plan-field"><label>Target season name</label>
             <input class="rin" id="planTargetName" style="margin:0" placeholder="e.g. 28SP"/>
             <div class="plan-hint">label for the new placeholder season</div></div>
-          <div class="plan-field"><label>Target FOB value</label>
-            <input class="rin" id="planTargetVal" style="margin:0" inputmode="numeric" placeholder="e.g. 20,000,000"/>
+          <div class="plan-field"><label>Scenario type</label>
+            <select class="fy-sel" id="planMethod" style="margin:0;width:100%">
+              <option value="fob">Target FOB ($)</option>
+              <option value="pctRef">% growth vs reference season</option>
+              <option value="pctExist">% change vs existing target forecast</option>
+              <option value="pctBud">% of budget (target season)</option>
+              <option value="qty">Target quantity (pcs)</option>
+            </select>
+            <div class="plan-hint">how the target is set</div></div>
+          <div class="plan-field"><label id="planTargetLbl">Target FOB value</label>
+            <input class="rin" id="planTargetVal" style="margin:0" inputmode="decimal" placeholder="e.g. 20,000,000"/>
             <div class="plan-hint" id="planTargetHint">total $ the placeholder must reach</div></div>
         </div>
         <div id="planStyleWrap" style="margin-top:16px;display:none">
@@ -1075,8 +1123,12 @@ html[data-theme="dark"] .topbar .flow .flow-sel option{background:#1b2433}
           </select>
           <select class="fy-sel" id="planAdj" style="margin:0" title="Scenario adjustment applied to the target">
             <option value="0">Base (100%)</option><option value="-0.2">Downside (−20%)</option><option value="-0.1">Conservative (−10%)</option>
-            <option value="0.1">Stretch (+10%)</option><option value="0.2">Upside (+20%)</option>
+            <option value="-0.05">Cautious (−5%)</option><option value="0.05">Mild stretch (+5%)</option>
+            <option value="0.1">Stretch (+10%)</option><option value="0.2">Upside (+20%)</option><option value="custom">Custom %…</option>
           </select>
+          <span class="pct-in" id="planAdjCustomWrap" style="display:none"><input class="rin" id="planAdjCustom" type="number" step="0.5" placeholder="0"/><i>%</i></span>
+          <span class="lbl" title="Change in average FOB per unit vs the reference — affects quantity, not FOB">FOB/unit Δ</span>
+          <span class="pct-in"><input class="rin" id="planPrice" type="number" step="0.5" value="0" title="e.g. 3 = prices 3% higher → fewer pieces for the same FOB"/><i>%</i></span>
           <button class="btn primary" id="planBuild">&#9881; Build placeholders</button>
           <button class="btn" id="planSave" title="Save this plan as a scenario to compare">&#128190; Save scenario</button>
           <button class="btn gpos" id="planExport">&#8659; Export forecast</button>
@@ -1091,11 +1143,32 @@ html[data-theme="dark"] .topbar .flow .flow-sel option{background:#1b2433}
         <button class="btn primary" id="pmBuild">&#9881; Build all</button>
         <button class="btn gpos" id="pmExport">&#8659; Export all</button>
         <button class="btn" id="pmCloud" title="Save this multi-season plan to the cloud">&#9729; Save plan</button></div>
+      <div class="pm-apply">
+        <span class="lbl">Apply to all rows</span>
+        <select class="fy-sel" id="pmAllMethod" style="margin:0"><option value="">Scenario type…</option></select>
+        <span class="pct-in"><input class="rin" id="pmAllVal" placeholder="value"/></span>
+        <select class="fy-sel" id="pmAllMode" style="margin:0"><option value="">Treatment…</option><option value="add">Add on top</option><option value="net">Fill gap</option><option value="replace">Replace</option></select>
+        <span class="pct-in"><input class="rin" id="pmAllAdj" type="number" step="0.5" placeholder="Adj"/><i>%</i></span>
+        <span class="pct-in"><input class="rin" id="pmAllPrice" type="number" step="0.5" placeholder="FOB/u"/><i>%</i></span>
+        <button class="btn" id="pmAllGo">Apply</button>
+      </div>
       <div class="tbl-wrap"><table id="pmTbl"><thead><tr>
-        <th style="width:150px">Target season</th><th style="width:170px">Reference season</th><th style="width:190px">Target FOB</th>
-        <th>Existing FOB</th><th>Placeholder Qty</th><th>Placeholder FOB</th><th>Avg FOB/u</th><th>Styles</th><th style="width:44px"></th></tr></thead>
+        <th style="width:96px">Target season</th><th style="width:104px">Reference</th><th style="width:250px">Scenario type</th><th style="width:150px">Value</th>
+        <th style="width:130px">Treatment</th><th style="width:96px" title="Extra % applied on top of the target (manual)">Adj %</th><th style="width:96px" title="Change in avg FOB per unit vs reference — changes quantity, not FOB">FOB/u Δ %</th>
+        <th>Existing FOB</th><th>Placeholder Qty</th><th>Placeholder FOB</th><th>Season total</th><th title="Season total vs reference season FOB">vs Ref</th><th>Avg FOB/u</th><th>Styles</th><th style="width:40px"></th></tr></thead>
         <tbody id="pmBody"></tbody><tfoot><tr id="pmFoot"></tr></tfoot></table></div>
-      <div style="padding:8px 18px 14px;font-size:11px;color:var(--ink-3);line-height:1.6">Each row uses the scenario type &amp; adjustment selected above. Style exclusions from the style list apply to rows that use the same reference season. After <b>Build all</b>, the Full FY view shows every season together and <b>Export all</b> writes one re-uploadable file.</div>
+      <div style="padding:8px 18px 14px;font-size:11px;color:var(--ink-3);line-height:1.6"><b>Scenario type</b> sets the target per season: a FOB amount, a <b>% growth</b> vs the reference season, a <b>% change</b> vs the forecast already in the target season, a <b>% of budget</b>, or a <b>quantity</b>. <b>Treatment</b> decides what happens to forecast already in the target season. <b>Adj %</b> is any extra manual % on top; <b>FOB/u Δ %</b> changes the price per unit (so the pieces change, not the FOB). Style exclusions from the style list apply to rows using the same reference season. After <b>Build all</b>, the full-year view below shows every season and month with the new forecast.</div>
+    </div>
+    <div class="section" id="planFySec" style="display:none">
+      <div class="s-hd"><h2>Full year with new forecast</h2><span class="sub" id="planFySub"></span><div class="sp"></div>
+        <select class="fy-sel" id="planFyPick" style="margin:0"></select>
+        <div class="seg" id="planFyMetric"><button data-m="f" class="on">FOB</button><button data-m="q">Qty</button></div>
+        <div class="seg" id="planFyBy"><button data-b="grid" class="on">Season × Month</button><button data-b="season">By season</button><button data-b="month">By month</button></div>
+        <button class="btn gpos" id="planFyXl" title="Download this full-year view">&#8659; Excel</button></div>
+      <div id="planFyChart" class="fyc"></div>
+      <div class="kpis" id="planFyKpis" style="grid-template-columns:repeat(4,1fr);padding:14px 18px 0;margin-bottom:0"></div>
+      <div class="tbl-wrap" style="max-height:60vh;padding:12px 0 0"><table class="pivot-tbl" id="planFyTbl"><thead id="planFyHead"></thead><tbody id="planFyBody"></tbody><tfoot><tr id="planFyFoot"></tr></tfoot></table></div>
+      <div style="padding:8px 18px 16px;font-size:11px;color:var(--ink-3);line-height:1.6" id="planFyNote"></div>
     </div>
     <div class="kpis" id="planKpis" style="grid-template-columns:repeat(4,1fr)"></div>
     <div class="section" id="planInsSec" style="display:none">
@@ -1113,14 +1186,6 @@ html[data-theme="dark"] .topbar .flow .flow-sel option{background:#1b2433}
         <table class="pivot-tbl" id="planTbl"><thead id="planHead"></thead><tbody id="planBody"></tbody><tfoot><tr id="planFoot"></tr></tfoot></table>
       </div>
       <div style="padding:8px 18px 16px;font-size:11px;color:var(--ink-3);line-height:1.6" id="planNote"></div>
-    </div>
-    <div class="section" id="planFySec" style="display:none">
-      <div class="s-hd"><h2>Full FY view with placeholders</h2><span class="sub" id="planFySub"></span><div class="sp"></div>
-        <select class="fy-sel" id="planFyPick" style="margin:0"></select>
-        <div class="seg" id="planFyBy"><button data-b="season" class="on">By season</button><button data-b="month">By month</button></div></div>
-      <div class="kpis" id="planFyKpis" style="grid-template-columns:repeat(4,1fr);padding:14px 18px 0;margin-bottom:0"></div>
-      <div class="tbl-wrap" style="max-height:60vh;padding:12px 0 0"><table class="pivot-tbl" id="planFyTbl"><thead id="planFyHead"></thead><tbody id="planFyBody"></tbody><tfoot><tr id="planFyFoot"></tr></tfoot></table></div>
-      <div style="padding:8px 18px 16px;font-size:11px;color:var(--ink-3);line-height:1.6" id="planFyNote"></div>
     </div>
     <div class="section" id="planScnSec" style="display:none">
       <div class="s-hd"><h2>Scenario comparison</h2><span class="sub">Saved plans side by side · click Load to restore</span><div class="sp"></div>
@@ -3418,14 +3483,15 @@ document.getElementById('planExport').onclick=()=>exportPlanning();
 document.getElementById('planSave').onclick=savePlanScenario;
 document.getElementById('pmAdd').onclick=()=>{ STATE.planMultiRows.push(pmSuggest()); renderPlanMulti(); };
 document.getElementById('pmBuild').onclick=buildPlanMulti;
+document.getElementById('planFyXl').onclick=exportPlanFy;
 document.getElementById('pmCloud').onclick=async()=>{
   const L=STATE.planMulti||[]; if(!L.length){ footStatus('Build all first','warn'); return; }
   const name=(prompt('Plan name:',`Plan ${L.map(R=>R.tname).join(' + ')}`)||'').trim(); if(!name) return;
   const M=STATE.planMeta||{};
   try{ footStatus('Saving plan…','busy');
-    const r=await fetch(`${SUPABASE_URL}/rest/v1/plan_multi_runs`,{method:'POST',headers:{...sbHeaders,'Prefer':'return=representation'},body:JSON.stringify({name,dataset:L[0].ds,mode:M.mode||'add',adjustment:M.adj||0})});
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/plan_multi_runs`,{method:'POST',headers:{...sbHeaders,'Prefer':'return=representation'},body:JSON.stringify({name,dataset:L[0].ds,mode:(L[0].__meta&&L[0].__meta.mode)||M.mode||'add',adjustment:(L[0].__meta&&L[0].__meta.adj)||0})});
     if(!r.ok) throw new Error(r.status); const run=(await r.json())[0];
-    const rows=L.map((R,i)=>({run_id:run.id,sort_order:i,target_season:R.tname,reference_season:R.ref,target_fob:(R.__meta&&R.__meta.entered)||R.target,
+    const rows=L.map((R,i)=>({run_id:run.id,sort_order:i,target_season:R.tname,reference_season:R.ref,target_fob:(R.__meta&&R.__meta.gross)||R.target,
       existing_fob:R.__meta?R.__meta.existing:0,placeholder_fob:R.totPhF,placeholder_qty:R.totPhQ,styles_in_plan:R.styleCount||null}));
     const r2=await fetch(`${SUPABASE_URL}/rest/v1/plan_multi_rows`,{method:'POST',headers:{...sbHeaders,'Prefer':'return=minimal'},body:JSON.stringify(rows)});
     if(!r2.ok) throw new Error(r2.status); footStatus(`Plan “${name}” saved to cloud`,'ok');
@@ -3448,10 +3514,18 @@ document.getElementById('planStyleToggle').onclick=()=>{ STATE.planStylesOpen=!S
 document.getElementById('planScnClear').onclick=()=>{ STATE.planScenarios=[]; renderPlanScenarios(); };
 document.getElementById('planStyleInShown').onclick=()=>bulkStyles(true);
 document.getElementById('planStyleExShown').onclick=()=>bulkStyles(false);
-['planMode','planAdj'].forEach(id=>{ const el=document.getElementById(id); if(el) el.onchange=()=>{ if(STATE.planResult)buildPlaceholders(); }; });
+['planMode','planAdj','planMethod'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('change',()=>{
+  if(id==='planAdj') document.getElementById('planAdjCustomWrap').style.display=el.value==='custom'?'':'none';
+  if(id==='planMethod'){ const tv=document.getElementById('planTargetVal'); tv.value=''; }
+  updatePlanTargetUI(); if(STATE.planResult&&!(id==='planAdj'&&el.value==='custom')&&id!=='planMethod')buildPlaceholders(); }); });
+['planAdjCustom','planPrice'].forEach(id=>{ const el=document.getElementById(id); if(el){ el.addEventListener('input',updatePlanTargetUI); el.addEventListener('change',()=>{ if(STATE.planResult)buildPlaceholders(); }); el.addEventListener('keydown',e=>{ if(e.key==='Enter')buildPlaceholders(); }); } });
+{ const tn=document.getElementById('planTargetName'); if(tn) tn.addEventListener('input',debounce(updatePlanTargetUI,200)); }
 // comma-format the target value as you type
 (function(){ const el=document.getElementById('planTargetVal'); if(!el)return;
-  el.addEventListener('input',()=>{ const raw=el.value.replace(/[^\d]/g,''); el.value=raw?Number(raw).toLocaleString('en-US'):''; });
+  el.addEventListener('input',()=>{ const m=(document.getElementById('planMethod')||{}).value||'fob';
+    if(m==='fob'||m==='qty'){ const raw=el.value.replace(/[^\d]/g,''); el.value=raw?Number(raw).toLocaleString('en-US'):''; }
+    else el.value=el.value.replace(/[^\d.\-]/g,'');
+    updatePlanTargetUI(); });
   el.addEventListener('keydown',e=>{ if(e.key==='Enter')buildPlaceholders(); });
 })();
 // style include/exclude all + search
@@ -4028,24 +4102,75 @@ function refStyles(dsKey, season){
     o.q+=(+row[qCol]||0); o.f+=(+row[fCol]||0); });
   return [...map.values()].sort((a,b)=>b.f-a.f);
 }
+// ---------- scenario types: how the target FOB is derived ----------
+const PLAN_METHODS={
+  fob:{lbl:'Target FOB ($)',short:'FOB $',field:'Target FOB value',ph:'e.g. 20,000,000',hint:'total $ the placeholder must reach'},
+  pctRef:{lbl:'% growth vs reference season',short:'% vs ref',field:'Growth vs reference (%)',ph:'e.g. 5 or -10',hint:'reference season FOB × (1 + %)'},
+  pctExist:{lbl:'% change vs existing target forecast',short:'% vs existing',field:'Change vs existing (%)',ph:'e.g. 10',hint:'forecast already in the target season × (1 + %)'},
+  pctBud:{lbl:'% of budget (target season)',short:'% of budget',field:'% of budget',ph:'e.g. 100',hint:'budget FOB for the target season × %'},
+  qty:{lbl:'Target quantity (pcs)',short:'Qty',field:'Target quantity (pcs)',ph:'e.g. 2,000,000',hint:'pieces × reference avg FOB/unit'}
+};
+const planPctMethod=m=>m==='pctRef'||m==='pctExist'||m==='pctBud';
+function planSeasonTotals(ds,season,useBudget){ let f=0,q=0; const se=IDX['Season'];
+  (useBudget?(RAW.budget||[]):hrRecs(ds)).filter(passes).forEach(r=>{ if(RAW.dict['Season'][r[se]]===season){ f+=r[FI]; q+=r[QI]; } }); return {f,q}; }
+function parsePlanNum(v){ const n=parseFloat(String(v==null?'':v).replace(/[^\d.\-]/g,'')); return isNaN(n)?NaN:n; }
+// returns {target, basis, txt} or {err}
+function resolvePlanTarget(method,value,ref,tname,ds,price){
+  const v=parsePlanNum(value), $=x=>fmtMoney(x,{plain:true});
+  if(isNaN(v)) return {err:'Enter a value'};
+  if(method==='fob'){ if(!(v>0)) return {err:'Enter a target FOB'}; return {target:v,txt:`${$(v)} target`}; }
+  if(method==='pctRef'){ const R=planSeasonTotals(ds,ref); if(!R.f) return {err:`${ref} has no FOB`};
+    return {target:R.f*(1+v/100),basis:R.f,txt:`${ref} ${$(R.f)} ${v>=0?'+':''}${v}%`}; }
+  if(method==='pctExist'){ const E=planSeasonTotals(ds,tname); if(!E.f) return {err:`No existing forecast for ${tname}`};
+    return {target:E.f*(1+v/100),basis:E.f,txt:`existing ${$(E.f)} ${v>=0?'+':''}${v}%`}; }
+  if(method==='pctBud'){ const B=planSeasonTotals(ds,tname,true); if(!B.f) return {err:`No budget loaded for ${tname}`};
+    return {target:B.f*v/100,basis:B.f,txt:`${v}% of budget ${$(B.f)}`}; }
+  if(method==='qty'){ if(!(v>0)) return {err:'Enter a quantity'}; const R=planSeasonTotals(ds,ref); if(!R.q) return {err:`${ref} has no quantity`};
+    const asp=R.f/R.q*(1+(price||0)); return {target:v*asp,basis:asp,txt:`${fmtNum(v)} pcs × $${asp.toFixed(2)}`}; }
+  return {err:'Unknown scenario type'};
+}
+function planAdjValue(){ const sel=document.getElementById('planAdj'); if(!sel) return 0;
+  if(sel.value==='custom') return (parseFloat(document.getElementById('planAdjCustom').value)||0)/100;
+  return parseFloat(sel.value)||0; }
+function setPlanAdjUI(adj){ const sel=document.getElementById('planAdj'); if(!sel) return;
+  const opt=[...sel.options].find(o=>o.value!=='custom'&&Math.abs(parseFloat(o.value)-adj)<1e-9);
+  if(opt){ sel.value=opt.value; } else { sel.value='custom'; document.getElementById('planAdjCustom').value=+(adj*100).toFixed(2); }
+  document.getElementById('planAdjCustomWrap').style.display=sel.value==='custom'?'':'none'; }
+function planSingleInputs(){
+  return { method:(document.getElementById('planMethod')||{}).value||'fob', value:(document.getElementById('planTargetVal')||{}).value||'',
+    mode:(document.getElementById('planMode')||{}).value||'add', adj:planAdjValue(),
+    price:(parseFloat((document.getElementById('planPrice')||{}).value)||0)/100 };
+}
+function updatePlanTargetUI(){
+  const m=(document.getElementById('planMethod')||{}).value||'fob', M=PLAN_METHODS[m];
+  const el=document.getElementById('planTargetVal'), lb=document.getElementById('planTargetLbl'), h=document.getElementById('planTargetHint');
+  if(lb) lb.textContent=M.field; if(el) el.placeholder=M.ph;
+  if(h){ const tn=(document.getElementById('planTargetName').value||'').trim(); const I=planSingleInputs();
+    const r=(STATE.planRef&&String(I.value).trim()!=='')?resolvePlanTarget(m,I.value,STATE.planRef,tn,STATE.planRefDs,I.price):null;
+    h.innerHTML=r?(r.err?`<span style="color:var(--neg)">${escapeHtml(r.err)}</span>`:`= <b>${fmtMoney(r.target,{plain:true})}</b> · ${escapeHtml(r.txt)}`):M.hint; }
+}
 function buildPlaceholders(){
   const ref=STATE.planRef, ds=STATE.planRefDs, grain=STATE.planGrain;
-  let target=parseFloat((document.getElementById('planTargetVal').value||'').replace(/,/g,''));
   const tname=(document.getElementById('planTargetName').value||'Placeholder').trim();
+  const I=STATE.__pmOv||planSingleInputs();
   if(!ref){ footStatus('Pick a reference season','warn'); return; }
-  if(!(target>0)){ footStatus('Enter a target FOB value','warn'); document.getElementById('planTargetVal').focus(); return; }
+  const RT=resolvePlanTarget(I.method,I.value,ref,tname,ds,I.price);
+  if(RT.err){ footStatus(`${tname}: ${RT.err}`,'warn'); if(!STATE.__pmOv) document.getElementById('planTargetVal').focus(); STATE.__pmErr=RT.err; return; }
+  let target=RT.target;
+  if(!(target>0)){ footStatus(`${tname}: target works out to ${fmtMoney(target,{plain:true})} — nothing to allocate`,'warn'); STATE.__pmErr='Target is zero or negative'; return; }
   // ---- scenario: existing forecast for the target season + mode + adjustment ----
   const seDi0=IDX['Season']; let existing=0, existingQ=0;
   hrRecs(ds).filter(passes).forEach(r=>{ if(RAW.dict['Season'][r[seDi0]]===tname){ existing+=r[FI]; existingQ+=r[QI]; } });
-  const mode=(document.getElementById('planMode')||{}).value||'add';
-  const adj=parseFloat((document.getElementById('planAdj')||{}).value||'0')||0;
+  const mode=I.mode||'add';
+  const adj=I.adj||0, price=I.price||0;
+  STATE.__planPrice=price;
   const gross=target*(1+adj);
   let alloc=gross, note='';
   if(mode==='net'){
     alloc=gross-existing;
     if(alloc<=0){ note=`Existing ${fmtMoney(existing,{plain:true})} already covers the ${fmtMoney(gross,{plain:true})} target — showing the full target as an add-on scenario instead.`; alloc=gross; }
   }
-  STATE.planMeta={entered:target, gross, adj, existing, existingQ, mode, note};
+  STATE.planMeta={entered:target, gross, adj, existing, existingQ, mode, note, method:I.method, value:I.value, price, basisTxt:RT.txt};
   target=alloc;
 
   const styleMode = planHasStyle(ds);
@@ -4062,7 +4187,8 @@ function buildPlaceholders(){
     c.q+=r[QI]; c.f+=r[FI]; totF+=r[FI]; });
   if(!totF){ footStatus('Reference season has no FOB in this dataset','warn'); return; }
   const scale=target/totF;
-  const rows=[...cells.values()].map(c=>{ const share=c.f/totF, phF=share*target, asp=c.q?c.f/c.q:0, phQ=asp?phF/asp:0;
+  const pAdj=1+(STATE.__planPrice||0);
+  const rows=[...cells.values()].map(c=>{ const share=c.f/totF, phF=share*target, asp=c.q?c.f/c.q*pAdj:0, phQ=asp?phF/asp:0;
     return {cat:c.cat, mo:c.mo, refQ:c.q, refF:c.f, share, phF, phQ, asp}; });
   const catOrder={}; rows.forEach(r=>{catOrder[r.cat]=(catOrder[r.cat]||0)+r.refF;});
   rows.sort((a,b)=>(catOrder[b.cat]-catOrder[a.cat])||(a.cat<b.cat?-1:a.cat>b.cat?1:0)||a.mo-b.mo);
@@ -4098,7 +4224,8 @@ function buildPlaceholdersStyle(ref,ds,tname,target){
   });
   if(!totF){ footStatus('No FOB left after exclusions','warn'); return; }
   const scale=target/totF;
-  const mk=cell=>{ const share=cell.f/totF, phF=share*target, asp=cell.q?cell.f/cell.q:0, phQ=asp?phF/asp:0;
+  const pAdj=1+(STATE.__planPrice||0);
+  const mk=cell=>{ const share=cell.f/totF, phF=share*target, asp=cell.q?cell.f/cell.q*pAdj:0, phQ=asp?phF/asp:0;
     return {...cell, share, phF, phQ, asp}; };
   const rows=[...catCells.values()].map(mk).sort((a,b)=>(catTot.get(b.cat)-catTot.get(a.cat))||(a.cat<b.cat?-1:a.cat>b.cat?1:0)||a.mo-b.mo);
   const descRows=[...descCells.values()].map(mk);
@@ -4344,67 +4471,133 @@ function renderPlanFy(R){
   if(multi) R=planMergedResult();
   if(!R){ sec.style.display='none'; return; } sec.style.display='';
   const M=STATE.planMeta||{mode:'add'};
-  // placeholder cells by target month
-  const ph=[];  // {ym, fy, q, f}
+  // seasons whose existing forecast is replaced by their placeholder
+  const replaced=new Set(multi?(STATE.planMulti||[]).filter(x=>x.__meta&&x.__meta.mode==='replace').map(x=>x.tname):(M.mode==='replace'?[R.tname]:[]));
+  const ph=[];  // {ym, fy, q, f, tn}
   R.rows.forEach(r=>{ const ym= r.ym || (r.mo?planTargetMonthName(r.mo,R.refMonths,R.tname,R.ref) : planTargetMonthName(1,R.refMonths,R.tname,R.ref));
     ph.push({ym, fy:ymToFY(ym), q:r.phQ, f:r.phF, tn:r.tname||R.tname}); });
   const phSeasons=new Set(ph.map(p=>p.tn));
   const recs=hrRecs(R.ds).filter(passes), bud=(RAW.budget||[]).filter(passes);
   const fyDi=IDX['FY'], seDi=IDX['Season'], ymDi=IDX['YY-MM'];
-  // FY options
   const fys=new Set(); recs.forEach(r=>fys.add(RAW.dict['FY'][r[fyDi]])); ph.forEach(p=>p.fy&&fys.add(p.fy));
   const fyList=[...fys].filter(f=>/^\d{2}-\d{2}$/.test(f)).sort();
   const phByFy={}; ph.forEach(p=>phByFy[p.fy]=(phByFy[p.fy]||0)+p.f);
   if(!STATE.planFy||!fyList.includes(STATE.planFy)) STATE.planFy=Object.keys(phByFy).sort((a,b)=>phByFy[b]-phByFy[a])[0]||fyList[0];
   const sel=document.getElementById('planFyPick');
-  sel.innerHTML=fyList.map(f=>`<option value="${f}"${f===STATE.planFy?' selected':''}>FY ${f}${phByFy[f]?' · has placeholders':''}</option>`).join('');
+  sel.innerHTML=fyList.map(f=>`<option value="${f}"${f===STATE.planFy?' selected':''}>FY ${f}${phByFy[f]?' · new '+fmtMoney(phByFy[f],{plain:true,compact:true}):''}</option>`).join('');
   sel.onchange=()=>{ STATE.planFy=sel.value; renderPlanFy(STATE.planResult); };
-  const by=STATE.planFyBy||'season';
+  const by=STATE.planFyBy||'grid', met=STATE.planFyMet||'f';
   document.querySelectorAll('#planFyBy button').forEach(b=>{ b.classList.toggle('on',b.dataset.b===by);
     b.onclick=()=>{ STATE.planFyBy=b.dataset.b; renderPlanFy(STATE.planResult); }; });
-  const FY=STATE.planFy;
-  // aggregate: key -> {eq,ef,pq,pf,bf}
-  const agg=new Map(); const key=(season,ym)=> by==='season'?season:ym;
-  const get=k=>{ let o=agg.get(k); if(!o){o={k,eq:0,ef:0,pq:0,pf:0,bf:0};agg.set(k,o);} return o; };
-  recs.forEach(r=>{ if(RAW.dict['FY'][r[fyDi]]!==FY) return; const se=RAW.dict['Season'][r[seDi]];
-    if(M.mode==='replace' && phSeasons.has(se)) return;      // replaced by placeholder
-    const o=get(key(se,RAW.dict['YY-MM'][r[ymDi]])); o.eq+=r[QI]; o.ef+=r[FI]; });
-  ph.forEach(p=>{ if(p.fy!==FY) return; const o=get(key(p.tn,p.ym)); o.pq+=p.q; o.pf+=p.f; });
-  bud.forEach(r=>{ if(RAW.dict['FY'][r[fyDi]]!==FY) return; const o=get(key(RAW.dict['Season'][r[seDi]],RAW.dict['YY-MM'][r[ymDi]])); o.bf+=r[FI]; });
-  let rows=[...agg.values()];
-  if(by==='season') rows.sort((a,b)=>seasonSortKey(a.k)-seasonSortKey(b.k));
-  else { const ord=fyMonths(FY); rows=ord.map(ym=>agg.get(ym)||{k:ym,eq:0,ef:0,pq:0,pf:0,bf:0}); }
-  const hasBud=bud.some(r=>RAW.dict['FY'][r[fyDi]]===FY);
-  document.getElementById('planFySub').textContent=`FY ${FY} · ${hrLabel(R.ds)} ${M.mode==='replace'?'(target seasons replaced)':'+ placeholders'}${multi?' · multi-season plan: '+[...phSeasons].join(', '):''}`;
-  document.getElementById('planFyHead').innerHTML=`<tr><th class="rowlab" rowspan="2">${by==='season'?'Season':'Month'}</th>
-    <th colspan="2" class="gh gsep" style="background:var(--hd-prev);color:#fff">Existing forecast</th>
-    <th colspan="2" class="gh gsep" style="background:var(--hd-curr);color:#fff">Placeholder</th>
-    <th colspan="2" class="gh gsep" style="background:var(--hd-total);color:#fff">Scenario total</th>
-    ${hasBud?'<th colspan="2" class="gh gsep" style="background:var(--hd-hit);color:#fff">vs Budget</th>':''}</tr><tr>
-    <th class="sh gsep">Qty</th><th class="sh">FOB</th><th class="sh gsep">Qty</th><th class="sh">FOB</th><th class="sh gsep">Qty</th><th class="sh">FOB</th>
-    ${hasBud?'<th class="sh gsep">Budget FOB</th><th class="sh">Hit %</th>':''}</tr>`;
-  const T={eq:0,ef:0,pq:0,pf:0,bf:0};
-  const hit=(f,b)=>{ if(!b) return '<td class="gcell">–</td>'; const p=f/b*100; return `<td class="gcell d ${p>=100?'up':p>=90?'flat':'down'}" style="font-weight:700">${p.toFixed(0)}%</td>`; };
-  document.getElementById('planFyBody').innerHTML=rows.map(o=>{ ['eq','ef','pq','pf','bf'].forEach(k=>T[k]+=o[k]);
-    const isPh=o.pf>0; const lbl=by==='season'?o.k:(()=>{const mm=+o.k.split('-')[1];return MONTH_NAMES[mm-1]+' '+o.k.split('-')[0];})();
-    return `<tr class="${isPh?'plan-phrow':''}"><td class="rowlab">${escapeHtml(lbl)}${isPh&&by==='season'?' <span class="ph-tag">placeholder</span>':''}</td>
-      <td class="gcell g-lw gsep">${fmtNum(o.eq)}</td><td class="gcell g-lw">${fmtMoney(o.ef)}</td>
-      <td class="gcell g-cw gsep">${o.pq?fmtNum(o.pq):'–'}</td><td class="gcell g-cw">${o.pf?fmtMoney(o.pf):'–'}</td>
-      <td class="gcell gsep" style="font-weight:700">${fmtNum(o.eq+o.pq)}</td><td class="gcell" style="font-weight:700">${fmtMoney(o.ef+o.pf)}</td>
-      ${hasBud?`<td class="gcell g-db gsep">${fmtMoney(o.bf)}</td>${hit(o.ef+o.pf,o.bf)}`:''}</tr>`; }).join('');
-  document.getElementById('planFyFoot').innerHTML=`<td class="rowlab">FY ${FY} Total</td>
-    <td class="gcell gsep">${fmtNum(T.eq)}</td><td class="gcell">${fmtMoney(T.ef)}</td>
-    <td class="gcell gsep">${fmtNum(T.pq)}</td><td class="gcell">${fmtMoney(T.pf)}</td>
-    <td class="gcell gsep">${fmtNum(T.eq+T.pq)}</td><td class="gcell">${fmtMoney(T.ef+T.pf)}</td>
-    ${hasBud?`<td class="gcell gsep">${fmtMoney(T.bf)}</td><td class="gcell">${T.bf?((T.ef+T.pf)/T.bf*100).toFixed(0)+'%':'–'}</td>`:''}`;
+  document.querySelectorAll('#planFyMetric button').forEach(b=>{ b.classList.toggle('on',b.dataset.m===met);
+    b.onclick=()=>{ STATE.planFyMet=b.dataset.m; renderPlanFy(STATE.planResult); }; });
+  const FY=STATE.planFy, months=fyMonths(FY);
+  const val=(q,f)=>met==='q'?q:f, fmtV=v=>met==='q'?fmtNum(v):fmtMoney(v), fmtP=v=>met==='q'?fmtNum(v):fmtMoney(v,{plain:true});
+  // cells: season -> month -> {eq,ef,pq,pf,bq,bf}
+  const cell=new Map(); const seasonsAll=new Set();
+  const C=(se,ym)=>{ let m=cell.get(se); if(!m){m=new Map();cell.set(se,m);} let o=m.get(ym); if(!o){o={eq:0,ef:0,pq:0,pf:0,bq:0,bf:0};m.set(ym,o);} return o; };
+  recs.forEach(r=>{ if(RAW.dict['FY'][r[fyDi]]!==FY) return; const se=RAW.dict['Season'][r[seDi]]; if(replaced.has(se)) return;
+    const o=C(se,RAW.dict['YY-MM'][r[ymDi]]); o.eq+=r[QI]; o.ef+=r[FI]; seasonsAll.add(se); });
+  ph.forEach(p=>{ if(p.fy!==FY) return; const o=C(p.tn,p.ym); o.pq+=p.q; o.pf+=p.f; seasonsAll.add(p.tn); });
+  const budM=new Map(), budS=new Map(); let hasBud=false;
+  bud.forEach(r=>{ if(RAW.dict['FY'][r[fyDi]]!==FY) return; hasBud=true; const ym=RAW.dict['YY-MM'][r[ymDi]], se=RAW.dict['Season'][r[seDi]];
+    const a=budM.get(ym)||{q:0,f:0}; a.q+=r[QI]; a.f+=r[FI]; budM.set(ym,a); const b=budS.get(se)||{q:0,f:0}; b.q+=r[QI]; b.f+=r[FI]; budS.set(se,b); });
+  const seasons=[...seasonsAll].sort((a,b)=>seasonSortKey(a)-seasonSortKey(b));
+  const sumS=se=>{ const o={eq:0,ef:0,pq:0,pf:0}; (cell.get(se)||new Map()).forEach(c=>{o.eq+=c.eq;o.ef+=c.ef;o.pq+=c.pq;o.pf+=c.pf;}); return o; };
+  const sumM=ym=>{ const o={eq:0,ef:0,pq:0,pf:0}; cell.forEach(m=>{ const c=m.get(ym); if(c){o.eq+=c.eq;o.ef+=c.ef;o.pq+=c.pq;o.pf+=c.pf;} }); return o; };
+  const T={eq:0,ef:0,pq:0,pf:0}; seasons.forEach(se=>{ const o=sumS(se); T.eq+=o.eq;T.ef+=o.ef;T.pq+=o.pq;T.pf+=o.pf; });
+  const TB=[...budM.values()].reduce((a,b)=>({q:a.q+b.q,f:a.f+b.f}),{q:0,f:0});
+  const tag=se=>phSeasons.has(se)?` <span class="ph-tag">${replaced.has(se)?'replaced':'new'}</span>`:'';
+  const replNote=replaced.size?` (${[...replaced].join(', ')} replaced by the new forecast)`:'';
+  document.getElementById('planFySub').textContent=`FY ${FY} · ${hrLabel(R.ds)} + new forecast${multi?' · '+[...phSeasons].join(', '):''}${replNote}`;
+  const head=document.getElementById('planFyHead'), body=document.getElementById('planFyBody'), foot=document.getElementById('planFyFoot');
+  const mlab=ym=>{ const mm=+ym.split('-')[1]; return MONTH_NAMES[mm-1]+' '+ym.split('-')[0]; };
+  if(by==='grid'){
+    head.innerHTML=`<tr><th class="rowlab">Season</th>${months.map(ym=>`<th class="sh">${mlab(ym)}</th>`).join('')}<th class="sh" style="background:var(--hd-total);color:#fff">FY total</th>${hasBud?'<th class="sh" style="background:var(--hd-hit);color:#fff">vs Budget</th>':''}</tr>`;
+    const rowHtml=(label,cls,get,total,budTot)=>`<tr class="${cls}"><td class="rowlab">${label}</td>${months.map(ym=>get(ym)).join('')}<td class="gcell gsep" style="font-weight:700">${total}</td>${hasBud?budTot:''}</tr>`;
+    const cellTd=(c)=>{ if(!c) return '<td class="gcell"><span class="zdash">–</span></td>'; const e=val(c.eq,c.ef), p=val(c.pq,c.pf), t=e+p; if(!t) return '<td class="gcell"><span class="zdash">–</span></td>';
+      const cls=p&&!e?'ph-cell':p?'mix-cell':''; const tip=p?` title="existing ${fmtP(e)} + new ${fmtP(p)}"`:''; return `<td class="gcell ${cls}"${tip}>${fmtV(t)}</td>`; };
+    const hitTd=(f,b)=>{ if(!b) return '<td class="gcell">–</td>'; const p=f/b*100; return `<td class="gcell d ${p>=100?'up':p>=90?'flat':'down'}" style="font-weight:700">${p.toFixed(0)}%</td>`; };
+    let html='';
+    // summary rows on top (matches the subtotal-on-top convention)
+    html+=rowHtml('Existing forecast','fy-sum',ym=>{ const o=sumM(ym), v=val(o.eq,o.ef); return `<td class="gcell">${v?fmtV(v):'<span class="zdash">–</span>'}</td>`; },fmtV(val(T.eq,T.ef)),'<td class="gcell"></td>');
+    html+=rowHtml('New forecast (placeholders)','fy-sum ph',ym=>{ const o=sumM(ym), v=val(o.pq,o.pf); return `<td class="gcell">${v?fmtV(v):'<span class="zdash">–</span>'}</td>`; },fmtV(val(T.pq,T.pf)),'<td class="gcell"></td>');
+    html+=seasons.map(se=>{ const S=sumS(se), tot=val(S.eq+S.pq,S.ef+S.pf), b=budS.get(se);
+      return rowHtml(escapeHtml(se)+tag(se),phSeasons.has(se)?'plan-phrow':'',ym=>cellTd((cell.get(se)||new Map()).get(ym)),fmtV(tot),hitTd(S.ef+S.pf,b?b.f:0)); }).join('');
+    if(hasBud) html+=rowHtml('Budget','fy-bud',ym=>{ const b=budM.get(ym); return `<td class="gcell">${b?fmtV(val(b.q,b.f)):'–'}</td>`; },fmtV(val(TB.q,TB.f)),'<td class="gcell"></td>');
+    body.innerHTML=html;
+    foot.innerHTML=`<td class="rowlab">FY ${FY} with new forecast</td>${months.map(ym=>{ const o=sumM(ym); const v=val(o.eq+o.pq,o.ef+o.pf); return `<td class="gcell">${v?fmtV(v):'–'}</td>`; }).join('')}<td class="gcell gsep">${fmtV(val(T.eq+T.pq,T.ef+T.pf))}</td>${hasBud?`<td class="gcell">${TB.f?((T.ef+T.pf)/TB.f*100).toFixed(0)+'%':'–'}</td>`:''}`;
+  } else {
+    const agg=new Map(); const keyOf=(se,ym)=>by==='season'?se:ym;
+    const get=k=>{ let o=agg.get(k); if(!o){o={k,eq:0,ef:0,pq:0,pf:0,bq:0,bf:0};agg.set(k,o);} return o; };
+    cell.forEach((m,se)=>m.forEach((c,ym)=>{ const o=get(keyOf(se,ym)); o.eq+=c.eq;o.ef+=c.ef;o.pq+=c.pq;o.pf+=c.pf; }));
+    (by==='season'?budS:budM).forEach((b,k)=>{ const o=get(k); o.bq+=b.q; o.bf+=b.f; });
+    let rows=[...agg.values()];
+    if(by==='season') rows.sort((a,b)=>seasonSortKey(a.k)-seasonSortKey(b.k)); else rows=months.map(ym=>agg.get(ym)||{k:ym,eq:0,ef:0,pq:0,pf:0,bq:0,bf:0});
+    const mq=met==='q'?'Qty':'FOB';
+    head.innerHTML=`<tr><th class="rowlab" rowspan="2">${by==='season'?'Season':'Month'}</th>
+      <th colspan="2" class="gh gsep" style="background:var(--hd-prev);color:#fff">Existing forecast</th>
+      <th colspan="2" class="gh gsep" style="background:var(--hd-curr);color:#fff">New forecast</th>
+      <th colspan="2" class="gh gsep" style="background:var(--hd-total);color:#fff">Scenario total</th>
+      ${hasBud?'<th colspan="2" class="gh gsep" style="background:var(--hd-hit);color:#fff">vs Budget</th>':''}</tr><tr>
+      <th class="sh gsep">Qty</th><th class="sh">FOB</th><th class="sh gsep">Qty</th><th class="sh">FOB</th><th class="sh gsep">Qty</th><th class="sh">FOB</th>
+      ${hasBud?`<th class="sh gsep">Budget ${mq}</th><th class="sh">Hit %</th>`:''}</tr>`;
+    const hit=(f,b)=>{ if(!b) return '<td class="gcell">–</td>'; const p=f/b*100; return `<td class="gcell d ${p>=100?'up':p>=90?'flat':'down'}" style="font-weight:700">${p.toFixed(0)}%</td>`; };
+    body.innerHTML=rows.map(o=>{ const isPh=o.pf>0; const lbl=by==='season'?escapeHtml(o.k)+tag(o.k):mlab(o.k);
+      return `<tr class="${isPh?'plan-phrow':''}"><td class="rowlab">${lbl}</td>
+        <td class="gcell g-lw gsep">${fmtNum(o.eq)}</td><td class="gcell g-lw">${fmtMoney(o.ef)}</td>
+        <td class="gcell g-cw gsep">${o.pq?fmtNum(o.pq):'–'}</td><td class="gcell g-cw">${o.pf?fmtMoney(o.pf):'–'}</td>
+        <td class="gcell gsep" style="font-weight:700">${fmtNum(o.eq+o.pq)}</td><td class="gcell" style="font-weight:700">${fmtMoney(o.ef+o.pf)}</td>
+        ${hasBud?`<td class="gcell g-db gsep">${fmtV(val(o.bq,o.bf))}</td>${hit(val(o.eq+o.pq,o.ef+o.pf),val(o.bq,o.bf))}`:''}</tr>`; }).join('');
+    foot.innerHTML=`<td class="rowlab">FY ${FY} Total</td>
+      <td class="gcell gsep">${fmtNum(T.eq)}</td><td class="gcell">${fmtMoney(T.ef)}</td>
+      <td class="gcell gsep">${fmtNum(T.pq)}</td><td class="gcell">${fmtMoney(T.pf)}</td>
+      <td class="gcell gsep">${fmtNum(T.eq+T.pq)}</td><td class="gcell">${fmtMoney(T.ef+T.pf)}</td>
+      ${hasBud?`<td class="gcell gsep">${fmtV(val(TB.q,TB.f))}</td><td class="gcell">${val(TB.q,TB.f)?(val(T.eq+T.pq,T.ef+T.pf)/val(TB.q,TB.f)*100).toFixed(0)+'%':'–'}</td>`:''}`;
+  }
+  // ---- monthly chart: existing + new stacked, budget marker ----
+  const ch=document.getElementById('planFyChart');
+  if(ch){ const mv=months.map(ym=>{ const o=sumM(ym), b=budM.get(ym); return {ym,e:val(o.eq,o.ef),p:val(o.pq,o.pf),b:b?val(b.q,b.f):0}; });
+    const mx=Math.max(1,...mv.map(x=>Math.max(x.e+x.p,x.b)));
+    const short=v=>{ const a=Math.abs(v), pre=met==='q'?'':'$'; return a>=1e6?pre+(v/1e6).toFixed(1)+'M':a>=1e3?pre+(v/1e3).toFixed(0)+'K':pre+Math.round(v); };
+    ch.innerHTML=`<div class="fyc-cols">${mv.map(x=>{ const eh=x.e/mx*100, phh=x.p/mx*100, tot=x.e+x.p;
+      return `<div class="fyc-col" title="${mlab(x.ym)}: existing ${fmtP(x.e)} + new ${fmtP(x.p)} = ${fmtP(tot)}${x.b?' · budget '+fmtP(x.b):''}">
+        <div class="fyc-stack">${x.e?`<div class="ex${x.p?'':' only'}" style="height:${eh.toFixed(2)}%"></div>`:''}${x.p?`<div class="ph${x.e?'':' only'}" style="height:${phh.toFixed(2)}%"></div>`:''}
+        ${x.b?`<div class="fyc-bud" style="bottom:${(x.b/mx*100).toFixed(2)}%"></div>`:''}
+        ${tot?`<span class="fyc-v" style="bottom:${((eh+phh)).toFixed(2)}%">${short(tot)}</span>`:''}</div></div>`; }).join('')}</div>
+      <div class="fyc-x">${mv.map(x=>`<span>${mlab(x.ym).split(' ')[0]}</span>`).join('')}</div>
+      <div class="fyc-leg"><span><i style="background:var(--prev,#8798ab)"></i>Existing forecast</span><span><i style="background:var(--brand)"></i>New forecast</span>${hasBud?'<span><i style="background:none;border-top:2px dashed var(--ink);height:0;width:14px;border-radius:0"></i>Budget</span>':''}</div>`; }
   const tot=T.ef+T.pf, share=tot?T.pf/tot:0;
   const k=[{t:`FY ${FY} existing`,v:fmtMoney(T.ef,{plain:true}),cl:''},
-    {t:'With placeholders',v:fmtMoney(tot,{plain:true}),cl:T.pf>0?'pos':''},
-    {t:'Placeholder share',v:(share*100).toFixed(1)+'%',cl:''},
-    {t:hasBud?'Scenario vs budget':'Placeholder qty',v:hasBud?(T.bf?(tot/T.bf*100).toFixed(0)+'%':'–'):fmtNum(T.pq),cl:hasBud&&T.bf?(tot>=T.bf?'pos':'neg'):''}];
+    {t:'With new forecast',v:fmtMoney(tot,{plain:true}),cl:T.pf>0?'pos':''},
+    {t:'New forecast share',v:(share*100).toFixed(1)+'%',cl:''},
+    {t:hasBud?'Scenario vs budget':'New forecast qty',v:hasBud?(TB.f?(tot/TB.f*100).toFixed(0)+'%':'–'):fmtNum(T.pq),cl:hasBud&&TB.f?(tot>=TB.f?'pos':'neg'):''}];
   document.getElementById('planFyKpis').innerHTML=k.map(x=>`<div class="kpi ${x.cl}"><span class="accent"></span><div class="k-t">${x.t}</div><div class="k-v">${x.v}</div></div>`).join('');
   const other=Object.keys(phByFy).filter(f=>f!==FY);
-  document.getElementById('planFyNote').innerHTML=`Existing = all ${escapeHtml(hrLabel(R.ds))} forecast in FY ${FY}${M.mode==='replace'?` (excluding current ${escapeHtml(R.tname)}, which the placeholder replaces)`:''}. Placeholder months are mapped to FY by their target-year dates.${other.length?` <b>Note:</b> this scenario also puts ${other.map(f=>fmtMoney(phByFy[f],{plain:true})+' into FY '+f).join(', ')} — switch FY to see it.`:''}`;
+  document.getElementById('planFyNote').innerHTML=`Existing = all ${escapeHtml(hrLabel(R.ds))} forecast in FY ${FY}${replaced.size?` except ${escapeHtml([...replaced].join(', '))}, which the new forecast replaces`:''}. New forecast months follow the reference season's phasing, moved to the target year. Shaded cells contain new forecast (hover for the split).${other.length?` <b>This plan also puts</b> ${other.map(f=>fmtMoney(phByFy[f],{plain:true})+' into FY '+f).join(', ')} — switch the FY to see it.`:''}`;
+  STATE._planFyExport={FY,months,seasons,cell,budM,budS,hasBud,phSeasons,replaced};
+}
+function exportPlanFy(){
+  const X=STATE._planFyExport; if(!X){ footStatus('Build a plan first','warn'); return; }
+  ensureXLSX().then(()=>{
+    const {FY,months,seasons,cell,budM,budS,hasBud,phSeasons,replaced}=X;
+    const mlab=ym=>MONTH_NAMES[+ym.split('-')[1]-1]+' '+ym.split('-')[0];
+    const aoa=[[`Full year with new forecast — FY ${FY}`],[`Generated ${new Date().toLocaleString()}`],[]];
+    ['FOB','Qty'].forEach(metric=>{ const q=metric==='Qty';
+      aoa.push([metric],['Season','Status',...months.map(mlab),'FY total',...(hasBud?['Budget','Hit %']:[])]);
+      const tot=months.map(()=>0); let gt=0;
+      seasons.forEach(se=>{ const m=cell.get(se)||new Map(); let rt=0;
+        const vals=months.map((ym,i)=>{ const c=m.get(ym); const v=c?(q?c.eq+c.pq:c.ef+c.pf):0; rt+=v; tot[i]+=v; return Math.round(v); }); gt+=rt;
+        const b=budS.get(se), bv=b?(q?b.q:b.f):0;
+        aoa.push([se,phSeasons.has(se)?(replaced.has(se)?'New (replaces existing)':'New forecast'):'Existing',...vals,Math.round(rt),...(hasBud?[Math.round(bv),bv?+(rt/bv*100).toFixed(1):'']:[])]); });
+      const bt=[...budM.values()].reduce((a,b)=>a+(q?b.q:b.f),0);
+      aoa.push(['Total','',...tot.map(Math.round),Math.round(gt),...(hasBud?[Math.round(bt),bt?+(gt/bt*100).toFixed(1):'']:[])]);
+      if(hasBud) aoa.push(['Budget','',...months.map(ym=>{ const b=budM.get(ym); return b?Math.round(q?b.q:b.f):0; }),Math.round(bt)]);
+      aoa.push([]); });
+    const ws=XLSX.utils.aoa_to_sheet(aoa); ws['!cols']=[{wch:16},{wch:22},...months.map(()=>({wch:12})),{wch:14},{wch:14},{wch:8}];
+    const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,'Full year FY '+FY);
+    XLSX.writeFile(wb,`Full_Year_Plan_FY_${FY}.xlsx`); footStatus('Full-year view exported','ok');
+  }).catch(e=>footStatus('Export failed: '+e.message,'warn'));
 }
 function planMergedResult(){
   const L=STATE.planMulti||[]; if(!L.length) return null;
@@ -4457,11 +4650,13 @@ function renderPlanCharts(R){
     m:`Placeholder is <span class="hl">${fmtPct(up)}</span> vs ${escapeHtml(R.ref)}`,
     d:`${fmtMoney(R.totRefF,{plain:true})} → ${fmtMoney(R.totPhF,{plain:true})} FOB · ${fmtNum(R.totRefQ)} → ${fmtNum(R.totPhQ)} pcs.`});
   { const mlbl={add:'Add on top',net:'Fill gap to target',replace:'Replace existing'}[M.mode]||'Add on top';
-    const adjTxt=M.adj?` · target ${M.adj>0?'+':''}${(M.adj*100).toFixed(0)}% (${fmtMoney(M.gross,{plain:true})})`:'';
+    const adjTxt=M.adj?` · target ${M.adj>0?'+':''}${+(M.adj*100).toFixed(1)}% (${fmtMoney(M.gross,{plain:true})})`:'';
     let m='', d='';
     if(M.mode==='net'){ m=`Placeholder fills <span class="hl">${fmtMoney(R.totPhF,{plain:true})}</span>`; d=M.note||`${fmtMoney(M.existing,{plain:true})} existing + ${fmtMoney(R.totPhF,{plain:true})} placeholder = ${fmtMoney(M.existing+R.totPhF,{plain:true})}.`; }
     else if(M.mode==='replace'){ m=`Replaces <span class="hl">${fmtMoney(M.existing,{plain:true})}</span> existing`; d=`New ${escapeHtml(R.tname)} total = ${fmtMoney(R.totPhF,{plain:true})} (Δ ${fmtMoney(R.totPhF-M.existing,{signed:true,plain:true})} vs current).`; }
     else { m=`Adds <span class="hl">${fmtMoney(R.totPhF,{plain:true})}</span> on top`; d=`${fmtMoney(M.existing,{plain:true})} existing + placeholder = ${fmtMoney(M.existing+R.totPhF,{plain:true})} total ${escapeHtml(R.tname)}.`; }
+    if(M.method&&M.method!=='fob') d+=` Target from ${PLAN_METHODS[M.method].lbl.toLowerCase()}: ${escapeHtml(M.basisTxt||'')}.`;
+    if(M.price) d+=` FOB/unit ${M.price>0?'+':''}${(M.price*100).toFixed(1)}% vs reference.`;
     cards.push({cl:M.note?'warn':'info',ic:'◎',h:`Scenario · ${mlbl}${adjTxt}`,m,d});
   }
   if(cats.length){
@@ -4496,7 +4691,7 @@ function savePlanScenario(){
   const M=STATE.planMeta||{};
   const def=`${R.tname} · ${({add:'Add-on',net:'Gap-fill',replace:'Replace'})[M.mode]||'Add-on'}${M.adj?' '+(M.adj>0?'+':'')+(M.adj*100).toFixed(0)+'%':''}`;
   const name=(prompt('Scenario name:',def)||'').trim(); if(!name) return;
-  STATE.planScenarios.push({ name, ref:R.ref, ds:R.ds, tname:R.tname, entered:M.entered, mode:M.mode, adj:M.adj,
+  STATE.planScenarios.push({ name, ref:R.ref, ds:R.ds, tname:R.tname, entered:M.entered, mode:M.mode, adj:M.adj, method:M.method||'fob', value:M.value, price:M.price||0,
     existing:M.existing||0, phF:R.totPhF, phQ:R.totPhQ, styles:R.styleCount||null, excl:[...(STATE.planExcluded||[])],
     grain:STATE.planGrain, when:new Date().toLocaleTimeString() });
   renderPlanScenarios(); footStatus(`Scenario “${name}” saved`,'ok');
@@ -4530,8 +4725,10 @@ function loadPlanScenario(i){
   const s=STATE.planScenarios[i]; if(!s) return;
   STATE.planRefDs=s.ds; STATE.planRef=s.ref; STATE.planGrain=s.grain; STATE.planExcluded=new Set(s.excl);
   document.getElementById('planTargetName').value=s.tname;
-  document.getElementById('planTargetVal').value=Math.round(s.entered).toLocaleString('en-US');
-  document.getElementById('planMode').value=s.mode; document.getElementById('planAdj').value=String(s.adj);
+  document.getElementById('planMethod').value=s.method||'fob';
+  document.getElementById('planTargetVal').value=(s.method&&s.method!=='fob')?s.value:Math.round(s.entered).toLocaleString('en-US');
+  document.getElementById('planMode').value=s.mode; setPlanAdjUI(s.adj||0); document.getElementById('planPrice').value=+((s.price||0)*100).toFixed(2);
+  updatePlanTargetUI();
   buildPlanSegs(); renderStylePicker(); buildPlaceholders(); footStatus(`Loaded scenario “${s.name}”`,'ok');
 }
 function bulkStyles(include){
@@ -4547,53 +4744,85 @@ function pmSuggest(){ // next reference season not yet used -> target = same sea
   const seasons=planSeasonList(STATE.planRefDs).filter(s=>seasonBase(s).yr!==9999).sort((a,b)=>seasonSortKey(a)-seasonSortKey(b));
   const used=new Set(STATE.planMultiRows.map(r=>r.ref));
   const ref=seasons.find(s=>!used.has(s))||seasons[0]||''; const b=seasonBase(ref);
-  return {ref, tname: ref? String(b.yr+1).padStart(2,'0')+b.base : '', target:''};
+  return {ref, tname: ref? String(b.yr+1).padStart(2,'0')+b.base : '', method:'fob', target:'', mode:'add', adj:'', price:''};
 }
+const pmFmtVal=(m,v)=>{ if(v===''||v==null) return ''; if(m==='fob'||m==='qty'){ const n=parsePlanNum(v); return isNaN(n)?'':Math.round(n).toLocaleString('en-US'); } return String(v); };
 function renderPlanMulti(){
   const body=document.getElementById('pmBody'); if(!body) return;
   if(!STATE.planMultiRows.length) STATE.planMultiRows.push(pmSuggest());
   const seasons=planSeasonList(STATE.planRefDs).sort((a,b)=>seasonSortKey(a)-seasonSortKey(b));
-  const res=STATE.planMulti||[];
-  body.innerHTML=STATE.planMultiRows.map((r,i)=>{ const R=res.find(x=>x.__row===i);
-    const ex=R&&R.__meta?R.__meta.existing:null;
+  const res=STATE.planMulti||[], errs=STATE.planMultiErr||{};
+  const am=document.getElementById('pmAllMethod'); if(am&&am.options.length<2) am.innerHTML='<option value="">Scenario type…</option>'+Object.entries(PLAN_METHODS).map(([k,o])=>`<option value="${k}">${o.lbl}</option>`).join('');
+  body.innerHTML=STATE.planMultiRows.map((r,i)=>{ const R=res.find(x=>x.__row===i), m=r.method||'fob';
+    const meta=R&&R.__meta, ex=meta?meta.existing:null;
+    const prev=(String(r.target||'').trim()!=='')?resolvePlanTarget(m,r.target,r.ref,r.tname,STATE.planRefDs,(parseFloat(r.price)||0)/100):null;
+    const hint=errs[i]?`<span class="pm-hint pm-err">${escapeHtml(errs[i])}</span>`:prev?(prev.err?`<span class="pm-hint pm-err">${escapeHtml(prev.err)}</span>`:`<span class="pm-hint">= ${fmtMoney(prev.target,{plain:true})}</span>`):`<span class="pm-hint">${PLAN_METHODS[m].hint}</span>`;
+    const tot=R?(meta.mode==='replace'?R.totPhF:(meta.existing+R.totPhF)):null;
+    const refF=R?R.totRefF+(R.excludedFOB||0):0, vsRef=R&&refF?(tot/refF-1):null;
     return `<tr data-i="${i}">
-      <td><input class="rin pm-in" data-f="tname" value="${escapeHtml(r.tname)}" placeholder="e.g. 28SP" style="margin:0"/></td>
-      <td><select class="fy-sel pm-in" data-f="ref" style="margin:0;width:100%">${seasons.map(s=>`<option${s===r.ref?' selected':''}>${s}</option>`).join('')}</select></td>
-      <td><input class="rin pm-in" data-f="target" value="${r.target?Number(r.target).toLocaleString('en-US'):''}" placeholder="e.g. 20,000,000" inputmode="numeric" style="margin:0"/></td>
+      <td><input class="rin pm-in" data-f="tname" value="${escapeHtml(r.tname)}" placeholder="e.g. 28SP"/></td>
+      <td><select class="fy-sel pm-in" data-f="ref">${seasons.map(s=>`<option${s===r.ref?' selected':''}>${s}</option>`).join('')}</select></td>
+      <td><select class="fy-sel pm-in" data-f="method">${Object.entries(PLAN_METHODS).map(([k,o])=>`<option value="${k}"${k===m?' selected':''}>${o.lbl}</option>`).join('')}</select></td>
+      <td><input class="rin pm-in pm-num" data-f="target" value="${escapeHtml(pmFmtVal(m,r.target))}" placeholder="${PLAN_METHODS[m].ph}" inputmode="decimal"/>${hint}</td>
+      <td><select class="fy-sel pm-in" data-f="mode">${[['add','Add on top'],['net','Fill gap'],['replace','Replace']].map(([k,l])=>`<option value="${k}"${k===(r.mode||'add')?' selected':''}>${l}</option>`).join('')}</select></td>
+      <td><span class="pct-in"><input class="rin pm-in pm-num" data-f="adj" type="number" step="0.5" value="${escapeHtml(r.adj||'')}" placeholder="0"/><i>%</i></span></td>
+      <td><span class="pct-in"><input class="rin pm-in pm-num" data-f="price" type="number" step="0.5" value="${escapeHtml(r.price||'')}" placeholder="0"/><i>%</i></span></td>
       <td>${ex!=null?fmtMoney(ex):'<span class="muted">–</span>'}</td>
       <td>${R?fmtNum(R.totPhQ):'<span class="muted">–</span>'}</td>
       <td style="font-weight:600">${R?fmtMoney(R.totPhF):'<span class="muted">–</span>'}</td>
+      <td style="font-weight:700">${tot!=null?fmtMoney(tot):'<span class="muted">–</span>'}</td>
+      <td class="d ${vsRef==null?'':vsRef>=0?'up':'down'}">${vsRef!=null?(vsRef>=0?'+':'')+(vsRef*100).toFixed(1)+'%':'<span class="muted">–</span>'}</td>
       <td>${R&&R.totPhQ?'$'+(R.totPhF/R.totPhQ).toFixed(2):'<span class="muted">–</span>'}</td>
       <td>${R&&R.styleCount!=null?fmtNum(R.styleCount):'<span class="muted">–</span>'}</td>
-      <td><button class="btn pm-rm" style="padding:4px 8px" title="Remove">✕</button></td></tr>`; }).join('');
-  const T=res.reduce((a,R)=>({q:a.q+R.totPhQ,f:a.f+R.totPhF,e:a.e+(R.__meta?R.__meta.existing:0)}),{q:0,f:0,e:0});
-  document.getElementById('pmFoot').innerHTML=res.length?`<td colspan="3" style="text-align:left">Total · ${res.length} season${res.length>1?'s':''}</td>
-    <td>${fmtMoney(T.e)}</td><td>${fmtNum(T.q)}</td><td>${fmtMoney(T.f)}</td><td>${T.q?'$'+(T.f/T.q).toFixed(2):'–'}</td><td></td><td></td>`:'<td colspan="9" style="text-align:left;font-weight:500">Add seasons, enter targets, then Build all</td>';
+      <td class="pm-x"><button class="btn pm-rm" style="padding:4px 8px" title="Remove">✕</button></td></tr>`; }).join('');
+  const T=res.reduce((a,R)=>{ const e=R.__meta?R.__meta.existing:0; return {q:a.q+R.totPhQ,f:a.f+R.totPhF,e:a.e+e,t:a.t+(R.__meta&&R.__meta.mode==='replace'?R.totPhF:e+R.totPhF)}; },{q:0,f:0,e:0,t:0});
+  document.getElementById('pmFoot').innerHTML=res.length?`<td colspan="7" style="text-align:left">Total · ${res.length} season${res.length>1?'s':''}</td>
+    <td>${fmtMoney(T.e)}</td><td>${fmtNum(T.q)}</td><td>${fmtMoney(T.f)}</td><td>${fmtMoney(T.t)}</td><td></td><td>${T.q?'$'+(T.f/T.q).toFixed(2):'–'}</td><td></td><td></td>`:'<td colspan="15" style="text-align:left;font-weight:500">Add seasons, pick a scenario type and value for each, then Build all</td>';
   body.querySelectorAll('.pm-in').forEach(el=>{
     const i=+el.closest('tr').dataset.i, f=el.dataset.f;
-    const upd=()=>{ let v=el.value; if(f==='target'){ const raw=v.replace(/[^\d]/g,''); el.value=raw?Number(raw).toLocaleString('en-US'):''; v=raw; } STATE.planMultiRows[i][f]=v; };
-    el.addEventListener(f==='ref'?'change':'input',upd);
+    const upd=()=>{ const row=STATE.planMultiRows[i]; let v=el.value;
+      if(f==='target'){ const m=row.method||'fob'; if(m==='fob'||m==='qty'){ const raw=v.replace(/[^\d]/g,''); el.value=raw?Number(raw).toLocaleString('en-US'):''; v=raw; } else { v=v.replace(/[^\d.\-]/g,''); el.value=v; } }
+      row[f]=v; if(STATE.planMultiErr) delete STATE.planMultiErr[i];
+      if(f==='method'){ row.target=''; renderPlanMulti(); return; }
+      if(f==='target'||f==='price'||f==='ref'||f==='tname'){ const td=el.closest('tr').children[3]; const old=td.querySelector('.pm-hint');
+        const m=row.method||'fob', pv=String(row.target||'').trim()!==''?resolvePlanTarget(m,row.target,row.ref,row.tname,STATE.planRefDs,(parseFloat(row.price)||0)/100):null;
+        if(old) old.outerHTML=pv?(pv.err?`<span class="pm-hint pm-err">${escapeHtml(pv.err)}</span>`:`<span class="pm-hint">= ${fmtMoney(pv.target,{plain:true})}</span>`):`<span class="pm-hint">${PLAN_METHODS[m].hint}</span>`; }
+    };
+    el.addEventListener(el.tagName==='SELECT'?'change':'input',upd);
+    if(el.tagName==='INPUT') el.addEventListener('keydown',e=>{ if(e.key==='Enter') buildPlanMulti(); });
   });
-  body.querySelectorAll('.pm-rm').forEach(b=>b.onclick=()=>{ const i=+b.closest('tr').dataset.i; STATE.planMultiRows.splice(i,1); STATE.planMulti=null; renderPlanMulti(); renderPlanFy(STATE.planResult); });
+  body.querySelectorAll('.pm-rm').forEach(b=>b.onclick=()=>{ const i=+b.closest('tr').dataset.i; STATE.planMultiRows.splice(i,1); STATE.planMulti=null; STATE.planMultiErr={}; renderPlanMulti(); renderPlanFy(STATE.planResult); });
 }
 function buildPlanMulti(){
-  const rows=STATE.planMultiRows.map((r,i)=>({...r,i})).filter(r=>r.ref&&r.tname&&(+r.target>0));
-  if(!rows.length){ footStatus('Enter a target season, reference and target FOB for at least one row','warn'); return; }
-  const inName=document.getElementById('planTargetName'), inVal=document.getElementById('planTargetVal');
-  const keep={ref:STATE.planRef, name:inName.value, val:inVal.value, ex:new Set(STATE.planExcluded||[]), res:STATE.planResult, meta:STATE.planMeta};
-  const out=[];
+  const rows=STATE.planMultiRows.map((r,i)=>({...r,i})).filter(r=>r.ref&&r.tname&&String(r.target||'').trim()!=='');
+  if(!rows.length){ footStatus('Enter a target season, reference and value for at least one row','warn'); return; }
+  const inName=document.getElementById('planTargetName');
+  const keep={ref:STATE.planRef, name:inName.value, ex:new Set(STATE.planExcluded||[]), res:STATE.planResult, meta:STATE.planMeta, price:STATE.__planPrice};
+  const out=[]; STATE.planMultiErr={};
   rows.forEach(r=>{
-    STATE.planRef=r.ref; inName.value=r.tname; inVal.value=String(r.target);
+    STATE.planRef=r.ref; inName.value=r.tname;
     STATE.planExcluded = (r.ref===keep.ref)? new Set(keep.ex) : new Set();
-    STATE.planResult=null; buildPlaceholders();
+    STATE.__pmOv={method:r.method||'fob', value:r.target, mode:r.mode||'add', adj:(parseFloat(r.adj)||0)/100, price:(parseFloat(r.price)||0)/100};
+    STATE.__pmErr=null; STATE.planResult=null; buildPlaceholders();
     if(STATE.planResult){ out.push({...STATE.planResult, __row:r.i, __meta:{...STATE.planMeta}}); }
+    else STATE.planMultiErr[r.i]=STATE.__pmErr||'Could not build';
   });
+  STATE.__pmOv=null;
   // restore the single-season builder exactly as it was
-  STATE.planRef=keep.ref; inName.value=keep.name; inVal.value=keep.val; STATE.planExcluded=keep.ex; STATE.planResult=keep.res; STATE.planMeta=keep.meta;
-  STATE.planMulti=out;
+  STATE.planRef=keep.ref; inName.value=keep.name; STATE.planExcluded=keep.ex; STATE.planResult=keep.res; STATE.planMeta=keep.meta; STATE.__planPrice=keep.price;
+  STATE.planMulti=out; STATE.planFy=null; STATE.planFyBy='grid';
   renderPlanning(); renderPlanMulti(); renderPlanFy(STATE.planResult);
-  footStatus(`Built ${out.length} season${out.length!==1?'s':''}: ${out.map(R=>R.tname+' '+fmtMoney(R.totPhF,{plain:true})).join(' · ')}`,'ok');
+  const nErr=Object.keys(STATE.planMultiErr).length;
+  footStatus(`Built ${out.length} season${out.length!==1?'s':''}${nErr?` · ${nErr} skipped (see row)`:''}: ${out.map(R=>R.tname+' '+fmtMoney(R.totPhF,{plain:true})).join(' · ')}`,nErr?'warn':'ok');
+  if(out.length){ const sec=document.getElementById('planFySec'); if(sec) setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),60); }
 }
+document.getElementById('pmAllGo').onclick=()=>{
+  const m=document.getElementById('pmAllMethod').value, v=document.getElementById('pmAllVal').value.trim(), md=document.getElementById('pmAllMode').value,
+        a=document.getElementById('pmAllAdj').value.trim(), p=document.getElementById('pmAllPrice').value.trim();
+  if(!m&&!v&&!md&&!a&&!p){ footStatus('Choose something to apply','warn'); return; }
+  STATE.planMultiRows.forEach(r=>{ if(m){ if(r.method!==m) r.target=''; r.method=m; } if(v) r.target=v.replace(/[^\d.\-]/g,''); if(md) r.mode=md; if(a) r.adj=a; if(p) r.price=p; });
+  STATE.planMultiErr={}; renderPlanMulti(); footStatus('Applied to all rows — press Build all','ok');
+};
 function renderPlanningTab(){ buildPlanSegs(); renderStylePicker(); renderPlanning(); renderPlanScenarios(); renderPlanMulti(); renderPlanFy(STATE.planResult); }
 
 const RENDERERS={ overview:renderOverview, comparison:renderComparison, budget:renderBudget, hitrate:renderHitrate, fycompare:renderFy, planning:renderPlanningTab, data:renderDataPanels };
